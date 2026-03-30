@@ -565,6 +565,112 @@ body:hover .cursor-glow { opacity: 1; }
 .service-cta:hover { gap: 14px; }
 .service-cta i { transition: var(--transition); }
 
+/* ---------- Articles ---------- */
+.article-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 8px 20px;
+  border: 1.5px solid rgba(138,112,96,0.2);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--brown-mid);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.article-card.featured {
+  border: 2px solid var(--accent);
+  background: linear-gradient(180deg, rgba(192,84,42,0.04) 0%, var(--card-bg) 100%);
+}
+.article-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 50px;
+}
+.article-cat {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.article-card h3 {
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: var(--brown-dark);
+}
+.article-card p {
+  font-size: 0.88rem;
+  color: var(--brown-mid);
+  line-height: 1.7;
+  flex-grow: 1;
+}
+.article-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: var(--transition);
+}
+.article-card:hover .article-cta { gap: 12px; }
+.article-card.hidden {
+  display: none;
+}
+.articles-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
 /* ---------- Speech Topics ---------- */
 .topic-cards {
   display: grid;
@@ -1074,6 +1180,8 @@ body:hover .cursor-glow { opacity: 1; }
   .about-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .services-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  .topic-cards { grid-template-columns: 1fr; }
   .ms-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-wrap { grid-template-columns: 1fr; }
 }
@@ -1098,6 +1206,7 @@ body:hover .cursor-glow { opacity: 1; }
   .section { padding: 72px 0; }
   .hero-name { font-size: 2.8rem; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
+  .articles-grid { grid-template-columns: 1fr; }
   .ms-grid { grid-template-columns: 1fr 1fr; }
   .collab-grid { grid-template-columns: 1fr; }
   .edu-grid { grid-template-columns: 1fr; }

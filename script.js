@@ -205,6 +205,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ---------- Article filter ----------
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const articleCards = document.querySelectorAll('.article-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      articleCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
   // ---------- Tilt effect on service cards ----------
   document.querySelectorAll('.service-card, .stat-card, .ms-card').forEach(card => {
     if (window.innerWidth <= 768) return;
